@@ -11,6 +11,7 @@ use Psr\Http\Client\ClientInterface;
 use Escorp\OzonApiClient\Api\Common\RolesApi;
 use Escorp\OzonApiClient\Api\Products\ProductApi;
 use Escorp\OzonApiClient\Api\Warehouses\WarehouseApi;
+use Escorp\OzonApiClient\Api\Postings\PostingsFbsApi;
 
 use Escorp\OzonApiClient\Auth\StaticTokenProvider;
 use Escorp\OzonApiClient\Http\GuzzleHttpClient;
@@ -61,13 +62,15 @@ final class OzonApiClientFactory
         $rolesApi = new RolesApi($guzzleHttpClient, $tokenProvider);
         $productApi = new ProductApi($guzzleHttpClient, $tokenProvider);
         $warehouseApi = new WarehouseApi($guzzleHttpClient, $tokenProvider);
+        $postingsFbsApi = new PostingsFbsApi($guzzleHttpClient, $tokenProvider);
 
 
         //Root client
         return new OzonApiClient(
                     $rolesApi,
                     $productApi,
-                    $warehouseApi
+                    $warehouseApi,
+                    $postingsFbsApi
                 );
     }
 }
