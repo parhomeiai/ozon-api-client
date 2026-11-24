@@ -4,6 +4,7 @@ namespace Escorp\OzonApiClient\Api\Postings;
 
 use Escorp\OzonApiClient\Api\AbstractOzonApi;
 use Escorp\OzonApiClient\Dto\Postings\PostingsRequestDto;
+use Escorp\OzonApiClient\Dto\Postings\PostingsListResponse;
 
 
 /**
@@ -12,7 +13,12 @@ use Escorp\OzonApiClient\Dto\Postings\PostingsRequestDto;
  */
 class PostingsFbsApi extends AbstractOzonApi
 {
-    public function unfulfilledList(PostingsRequestDto $PostingsRequestDto)
+    /**
+     * Получить список необработанных отправлений
+     * @param PostingsRequestDto $PostingsRequestDto
+     * @return PostingsListResponse
+     */
+    public function unfulfilledList(PostingsRequestDto $PostingsRequestDto): PostingsListResponse
     {
         $url = $this->baseUrl . '/v4/posting/fbs/unfulfilled/list';
 
@@ -20,8 +26,10 @@ class PostingsFbsApi extends AbstractOzonApi
             'json' => $PostingsRequestDto->toArray()
         ]);
 
-        return $response;
+        return PostingsListResponse::fromArray($response);
     }
+
+
 
 
     /**
