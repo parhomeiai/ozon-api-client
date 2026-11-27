@@ -357,8 +357,8 @@ class PostingDTO
         }
 
         $tarifficationSteps = [];
-        foreach ($data['tariffication_steps'] ?? [] as $tarifficationSteps) {
-            $products[] = PostingTarifficationStepDTO::fromArray($tarifficationSteps);
+        foreach ($data['tariffication_steps'] ?? [] as $steps) {
+            $tarifficationSteps[] = PostingTarifficationStepDTO::fromArray($steps);
         }
 
 

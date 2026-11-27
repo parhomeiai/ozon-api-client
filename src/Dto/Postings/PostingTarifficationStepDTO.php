@@ -65,7 +65,7 @@ class PostingTarifficationStepDTO
             $data['tariff_charge'] ? PriceDTO::fromArray($data['tariff_charge']) : null,
             $data['tariff_deadline_at'] ?? null,
             $data['tariff_rate'] ?? null,
-            $data['tariff_type'] ? PriceDTO::fromArray($data['next_tariff_charge']) : null
+            $data['tariff_type'] ?? null
         );
     }
 

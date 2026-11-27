@@ -32,18 +32,36 @@ class PostingsRequestWithDto
     public ?bool $legalInfo = null;
 
     /**
-     *
-     * @param bool|null $analyticsData
-     * @param bool|null $barcodes
-     * @param bool|null $financialData
-     * @param bool|null $legalInfo
+     * Добавить в ответ данные о продуктах и их экземплярах.
+     * @var bool|null
      */
-    function __construct(?bool $analyticsData, ?bool $barcodes, ?bool $financialData, ?bool $legalInfo) {
+    public ?bool $product_exemplars = null;
+
+    /**
+     * Добавить в ответ номера связанных отправлений. Связанные отправления — те, на которое было разделено родительское отправление при сборке.
+     * @var bool|null
+     */
+    public ?bool $related_postings = null;
+
+    /**
+     * Выполнить транслитерацию возвращаемых значений.
+     * @var bool|null
+     */
+    public ?bool $translit = null;
+
+
+    function __construct(?bool $analyticsData, ?bool $barcodes, ?bool $financialData, ?bool $legalInfo, ?bool $productExemplars, ?bool $relatedPostings, ?bool $translit) {
         $this->analyticsData = $analyticsData;
         $this->barcodes = $barcodes;
         $this->financialData = $financialData;
         $this->legalInfo = $legalInfo;
+        $this->product_exemplars = $productExemplars;
+        $this->related_postings = $relatedPostings;
+        $this->translit = $translit;
     }
+
+
+
 
     /**
      *
@@ -56,6 +74,9 @@ class PostingsRequestWithDto
             'barcodes' => $this->barcodes,
             'financialData' => $this->financialData,
             'legalInfo' => $this->legalInfo,
+            'product_exemplars' => $this->product_exemplars,
+            'related_postings' => $this->related_postings,
+            'translit' => $this->translit,
         ], fn($v) => $v !== null);
     }
 }
