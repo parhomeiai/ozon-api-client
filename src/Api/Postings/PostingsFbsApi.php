@@ -3,9 +3,10 @@
 namespace Escorp\OzonApiClient\Api\Postings;
 
 use Escorp\OzonApiClient\Api\AbstractOzonApi;
-use Escorp\OzonApiClient\Dto\Postings\PostingsRequestDto;
-use Escorp\OzonApiClient\Dto\Postings\PostingsListResponse;
-use Escorp\OzonApiClient\Dto\Postings\PostingsRequestWithDto;
+use Escorp\OzonApiClient\Dto\V4\Postings\PostingsRequestDto as PostingsRequestDtoV4;
+use Escorp\OzonApiClient\Dto\V4\Postings\PostingsListResponse as PostingsListResponseV4;
+use Escorp\OzonApiClient\Dto\V3\Postings\PostingsRequestWithDto as PostingsRequestWithDtoV3;
+use Escorp\OzonApiClient\Dto\V3\Postings\PostingDTO;
 
 
 /**
@@ -19,7 +20,7 @@ class PostingsFbsApi extends AbstractOzonApi
      * @param PostingsRequestDto $PostingsRequestDto
      * @return PostingsListResponse
      */
-    public function unfulfilledList(PostingsRequestDto $PostingsRequestDto): PostingsListResponse
+    public function unfulfilledListV4(PostingsRequestDtoV4 $PostingsRequestDto): PostingsListResponseV4
     {
         $url = $this->baseUrl . '/v4/posting/fbs/unfulfilled/list';
 
@@ -27,7 +28,7 @@ class PostingsFbsApi extends AbstractOzonApi
             'json' => $PostingsRequestDto->toArray()
         ]);
 
-        return PostingsListResponse::fromArray($response);
+        return PostingsListResponseV4::fromArray($response);
     }
 
     /**
@@ -35,12 +36,12 @@ class PostingsFbsApi extends AbstractOzonApi
      * @param PostingsRequestDto $PostingsRequestDto
      * @return array | \Escorp\OzonApiClient\Dto\Postings\PostingDTO[]
      */
-    public function unfulfilledListBatch(PostingsRequestDto $PostingsRequestDto): array
+    public function unfulfilledListBatchV4(PostingsRequestDtoV4 $PostingsRequestDto): array
     {
         $result = [];
 
         do {
-            $response = $this->unfulfilledList($PostingsRequestDto);
+            $response = $this->unfulfilledListV4($PostingsRequestDto);
 
             $result = array_merge($result, $response->postings());
 
@@ -51,15 +52,23 @@ class PostingsFbsApi extends AbstractOzonApi
         return $result;
     }
 
-    public function getPosting(string $postingNumber, ?PostingsRequestWithDto $postingsRequestWithDto)
+    public function getPostingV3(string $postingNumber, ?PostingsRequestWithDtoV3 $postingsRequestWithDto = null): PostingDTO
     {
         $url = $this->baseUrl . '/v3/posting/fbs/get';
 
+        $json = [
+            'posting_number' => $postingNumber
+        ];
+
+        if($postingsRequestWithDto){
+            $json['with'] = $postingsRequestWithDto->toArray();
+        }
+
         $response = $this->request('POST', $url,[
-            'json' => [
-                
-            ]
+            'json' => $json
         ]);
+
+        return PostingDTO::fromArray($response['result'] ?? $response);
     }
 
 
