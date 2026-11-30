@@ -52,6 +52,28 @@ class PostingsFbsApi extends AbstractOzonApi
         return $result;
     }
 
+    /**
+     * Получить список отправлений
+     * @param \Escorp\OzonApiClient\Dto\V4\Postings\PostingsRequestDto $PostingsRequestDto
+     * @return \Escorp\OzonApiClient\Dto\V4\Postings\PostingsListResponse
+     */
+//    public function listV4(\Escorp\OzonApiClient\Dto\V4\Postings\PostingsRequestDto $PostingsRequestDto): \Escorp\OzonApiClient\Dto\V4\Postings\PostingsListResponse
+//    {
+//        $url = $this->baseUrl . '/v4/posting/fbs/list';
+//
+//        $response = $this->request('POST', $url,[
+//            'json' => $PostingsRequestDto->toArray()
+//        ]);
+//
+//        return PostingsListResponseV4::fromArray($response);
+//    }
+
+    /**
+     * Получить информацию об отправлении по идентификатору
+     * @param string $postingNumber
+     * @param PostingsRequestWithDtoV3|null $postingsRequestWithDto
+     * @return PostingDTO
+     */
     public function getPostingV3(string $postingNumber, ?PostingsRequestWithDtoV3 $postingsRequestWithDto = null): PostingDTO
     {
         $url = $this->baseUrl . '/v3/posting/fbs/get';

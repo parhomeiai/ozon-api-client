@@ -6,6 +6,7 @@ use Escorp\OzonApiClient\Api\Common\RolesApi;
 use Escorp\OzonApiClient\Api\Products\ProductApi;
 use Escorp\OzonApiClient\Api\Warehouses\WarehouseApi;
 use Escorp\OzonApiClient\Api\Postings\PostingsFbsApi;
+use Escorp\OzonApiClient\Api\Postings\PostingProductFbsApi;
 
 class OzonApiClient
 {
@@ -14,17 +15,20 @@ class OzonApiClient
     public ProductApi $productApi;
     public WarehouseApi $warehouseApi;
     public PostingsFbsApi $postingsFbsApi;
+    public PostingProductFbsApi $postingProductFbsApi;
 
     public function __construct(
         RolesApi $rolesApi,
         ProductApi $productApi,
         WarehouseApi $warehouseApi,
-        PostingsFbsApi $postingsFbsApi
+        PostingsFbsApi $postingsFbsApi,
+        PostingProductFbsApi $postingProductFbsApi
     ) {
         $this->rolesApi = $rolesApi;
         $this->productApi = $productApi;
         $this->warehouseApi = $warehouseApi;
         $this->postingsFbsApi = $postingsFbsApi;
+        $this->postingProductFbsApi = $postingProductFbsApi;
     }
 
     public function ping(): string
@@ -50,5 +54,10 @@ class OzonApiClient
     public function postingsFbsApi(): PostingsFbsApi
     {
         return $this->postingsFbsApi;
+    }
+
+    public function postingProductFbsApi(): PostingProductFbsApi
+    {
+        return $this->postingProductFbsApi;
     }
 }
